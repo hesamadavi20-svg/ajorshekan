@@ -3,7 +3,7 @@ android {
     namespace 'ir.example.ajorshekan'
     compileSdk 36
     defaultConfig {
-        applicationId "ir.example.ajorshekan"
+        applicationId "ir.hesamadavi.ajorshekan"
         minSdk 24
         targetSdk 36
         versionCode 1
