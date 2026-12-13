@@ -26,6 +26,8 @@ jobs:
           KEYSTORE_FILE: ${{ runner.temp }}/release.jks
         run: |
           printf %s "$KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > "$KEYSTORE_FILE"
+          # tolerate spaces, line breaks or a copied "Password:" label in the secret
+          export KEYSTORE_PASSWORD="$(printf %s "$KEYSTORE_PASSWORD" | tr -d '[:space:]' | sed 's/^Password://')"
           gradle assembleRelease --no-daemon
           cp app/build/outputs/apk/release/app-release.apk ajorshekan.apk
       - name: Publish release APK
